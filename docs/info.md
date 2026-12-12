@@ -9,12 +9,14 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Explain how your project works
+This is a asynchronous logic demo design -- much more will be filled
+in.  For starters now we want to just have a ring oscillator and
+simulate that in Spice.
 
 ## How to test
 
-Explain how to use your project
+You check the frequency of the lowest output.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+Well, an oscilloscope and/or a frequency counter might be handy.

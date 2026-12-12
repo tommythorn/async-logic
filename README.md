@@ -1,5 +1,14 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
+# Adventures in Asynchronous Logic
+
+Eventually this might be a few different ways to implement the
+multiplier example from tt08-tommythorn-max-bw, but for now we'll just
+make a little oscillator.
+
+Original README below:
+
+
 # Tiny Tapeout Verilog Project Template
 
 - [Read the documentation for project](docs/info.md)
