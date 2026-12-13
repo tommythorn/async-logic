@@ -16,17 +16,14 @@ module tt_um_tommythorn_async_logic (
     input  wire       rst_n     // reset_n - low to reset
 );
 
-   // All output pins must be assigned. If not used, assign to 0.
-   assign uio_out = 0;
-   assign uio_oe  = 0;
-
-   // List all unused inputs to prevent warnings
-   (* keep *) wire _unused = &{ena, clk, rst_n, 1'b0};
-
    // Silly Three-Stage Ring Oscillator
-   (* keep *) wire q1, q2, q3, q1d, q2d, q3d;
-   assign uo_out[7:1] = 0;
-   assign uo_out[0] = q3d;
+   wire q1, q2, q3, q1d, q2d, q3d;
+
+   // All output pins must be assigned. If not used, assign to 0.
+   assign uio_out     = 0;
+   assign uio_oe      = 0;
+   assign uo_out[1]   = ^{ena, clk, rst_n, ui_in, uio_in}; // List all unused inputs to prevent errors
+   assign uo_out[0]   = q3d;
 
    /* verilator lint_off UNOPTFLAT */
    (* keep *) sg13cmos5l_inv_1         inv1(.Y(q1),  .A(q3d));
