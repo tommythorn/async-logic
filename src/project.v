@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Your Name
+ * Copyright (c) 2026 Tommy Thorn
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -16,12 +16,12 @@ module tt_um_tommythorn_async_logic (
     input  wire       rst_n     // reset_n - low to reset
 );
 
-  // All output pins must be assigned. If not used, assign to 0.
-  assign uio_out = 0;
-  assign uio_oe  = 0;
+   // All output pins must be assigned. If not used, assign to 0.
+   assign uio_out = 0;
+   assign uio_oe  = 0;
 
-  // List all unused inputs to prevent warnings
-  wire _unused = &{ena, clk, rst_n, 1'b0};
+   // List all unused inputs to prevent warnings
+   (* keep *) wire _unused = &{ena, clk, rst_n, 1'b0};
 
    // Silly Three-Stage Ring Oscillator
    (* keep *) wire q1, q2, q3, q1d, q2d, q3d;
