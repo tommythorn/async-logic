@@ -18,6 +18,7 @@ module tt_um_tommythorn_async_logic (
 
    // Silly Three-Stage Ring Oscillator
    wire q1, q2, q3, q1d, q2d, q3d;
+   wire cgate0_q, cgate1_q;
 
    /* verilator lint_off UNOPTFLAT */
    (* keep *) sg13cmos5l_inv_1         inv1(.Y(q1),  .A(q3d));
@@ -26,11 +27,10 @@ module tt_um_tommythorn_async_logic (
    (* keep *) sg13cmos5l_dlygate4sd1_1 dly2(.X(q2d), .A(q2));
    (* keep *) sg13cmos5l_inv_1         inv3(.Y(q3),  .A(q2d));
    (* keep *) sg13cmos5l_dlygate4sd1_1 dly3(.X(q3d), .A(q3));
-   /* verilator lint_on UNOPTFLAT */
 
-   wire cgate0_q, cgate1_q;
-   cgate0 cgate0_inst(cgate0_q, ui_in[0], ui_in[1], !rst_n);
-   cgate1 cgate1_inst(cgate1_q, ui_in[0], ui_in[1], !rst_n);
+   (* keep *) cgate0 cgate0_inst(cgate0_q, ui_in[0], ui_in[1], !rst_n);
+   (* keep *) cgate1 cgate1_inst(cgate1_q, ui_in[0], ui_in[1], !rst_n);
+   /* verilator lint_on UNOPTFLAT */
 
    // All output pins must be assigned. If not used, assign to 0.
    assign uio_out     = 0;
@@ -39,6 +39,7 @@ module tt_um_tommythorn_async_logic (
    assign uo_out[1]   = ^{ena, clk, rst_n, ui_in, uio_in}; // List all unused inputs to prevent errors
    assign uo_out[2]   = cgate0_q;
    assign uo_out[3]   = cgate1_q;
+   assign uo_out[7:4] = 0;
 endmodule
 
 module cgate0(output q,

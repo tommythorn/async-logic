@@ -1,0 +1,6 @@
+* ff corner: 1.32 V, -40 C, fast process
+.param supply=1.32
+.option temp=-40
+.lib cornerMOSlv.lib mos_ff
+.include cgate_core.sp
+.end

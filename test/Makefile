@@ -48,7 +48,15 @@ COCOTB_TEST_MODULES = test
 # include cocotb's make rules to take care of the simulator setup
 include $(shell cocotb-config --makefiles)/Makefile.sim
 
-spicy:
+spice_ring:
 	ngspice -b corner_ss.sp |& grep -v ^Note:
 	ngspice -b corner_tt.sp |& grep -v ^Note:
 	ngspice -b corner_ff.sp |& grep -v ^Note:
+
+spice_cgate_tt:
+	ngspice -b cgate_tt.sp |& grep -v ^Note:
+
+spice_cgate:
+	ngspice -b cgate_ss.sp |& grep -v ^Note:
+	ngspice -b cgate_tt.sp |& grep -v ^Note:
+	ngspice -b cgate_ff.sp |& grep -v ^Note:
