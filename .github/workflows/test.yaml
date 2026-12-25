@@ -23,6 +23,22 @@ jobs:
         shell: bash
         run: pip install -r test/requirements.txt
 
+      # src/ instantiates PDK cells directly, so even the RTL test needs their models
+      - name: Fetch the PDK cell models
+        shell: bash
+        env:
+          # The revision librelane 3.1.0 (the gds job) uses
+          PDK_REV: e73adb4045731ddec21634146d536380057f6a26
+        run: |
+          set -euo pipefail
+          git init -q "$RUNNER_TEMP/pdk"
+          cd "$RUNNER_TEMP/pdk"
+          git remote add origin https://github.com/IHP-GmbH/IHP-Open-PDK
+          git sparse-checkout set ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog
+          git fetch -q --depth 1 --filter=blob:none origin "$PDK_REV"
+          git checkout -q FETCH_HEAD
+          echo "PDK_ROOT=$PWD" >> "$GITHUB_ENV"
+
       - name: Run tests
         run: |
           cd test
