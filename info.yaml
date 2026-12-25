@@ -18,39 +18,42 @@ project:
   # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
+    - "cells.v"
+    - "tokenflow.v"
+    - "loops.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "ack"
+  ui[1]: "C-element test input a; error flag self-test"
+  ui[2]: "C-element test input b; sync clock tune bit 3"
+  ui[3]: "free-run: tie ack to req on chip"
+  ui[4]: "variant select bit 0"
+  ui[5]: "variant select bit 1"
+  ui[6]: "sync clock tune bit 0"
+  ui[7]: "sync clock tune bit 1"
 
   # Outputs
-  uo[0]: "q"
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "req"
+  uo[1]: "result_0"
+  uo[2]: "result_1"
+  uo[3]: "result_2"
+  uo[4]: "result_3"
+  uo[5]: "result_4"
+  uo[6]: "result_5"
+  uo[7]: "result_6"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
+  uio[0]: "result_7"
+  uio[1]: "result rate: period is 256 results"
+  uio[2]: "sync clock tune bit 2 (input)"
+  uio[3]: "error: a result was wrong (sticky)"
+  uio[4]: "ring oscillator / 1024"
+  uio[5]: "cgate0 q"
+  uio[6]: "cgate1 q"
+  uio[7]: "XOR of all inputs"
 
 # Do not change!
 yaml_version: 6

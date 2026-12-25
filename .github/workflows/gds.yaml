@@ -18,6 +18,54 @@ jobs:
         with:
           pdk: ihp-sg13cmos5l # or ihp-sg13g2
 
+  # The chip has no clock, so nothing in the GDS flow checks its timing.
+  # This does, on the routed netlist with extracted parasitics.
+  timing:
+    needs: gds
+    runs-on: ubuntu-26.04
+    env:
+      # Has OpenSTA and iverilog.  Keep at the librelane version of the gds job.
+      IMAGE: ghcr.io/librelane/librelane:3.1.0
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v7
+
+      - name: Fetch the routed design
+        uses: actions/download-artifact@v7
+        with:
+          name: GDS_logs
+          path: gds_logs
+
+      - name: Fetch the cell library librelane used
+        shell: bash
+        run: |
+          set -euo pipefail
+          rev=$(docker run --rm "$IMAGE" python3 -c 'import librelane, os; print(open(os.path.join(os.path.dirname(librelane.__file__), "pdk_hashes.yaml")).read())' | sed -n 's/^ihp-sg13: *//p')
+          echo "IHP-Open-PDK $rev"
+          test -n "$rev"
+          git init -q pdk
+          cd pdk
+          git remote add origin https://github.com/IHP-GmbH/IHP-Open-PDK
+          git sparse-checkout set ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog
+          git fetch -q --depth 1 --filter=blob:none origin "$rev"
+          git checkout -q FETCH_HEAD
+
+      # check.py (four-phase) and loops.py (the rest) prove the margins; sdfsim.py runs the chip with the same delays
+      - name: Check relative timing
+        shell: bash
+        run: |
+          set -euo pipefail
+          final=gds_logs/runs/wokwi/final
+          nl=$(ls $final/nl/*.nl.v)
+          spef=$(ls $final/spef/nom/*.spef)
+          failed=0
+          for script in check.py loops.py sdfsim.py; do
+            docker run --rm -v "$PWD:/work" -w /work -e PDK_ROOT=/work/pdk "$IMAGE" \
+              python3 "sta/$script" "$nl" --spef "ff=$spef" --spef "tt=$spef" --spef "ss=$spef" 2>&1 | tee timing.txt || failed=1
+            { echo "## $script"; echo '```'; cat timing.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          done
+          exit $failed
+
   precheck:
     needs: gds
     runs-on: ubuntu-26.04

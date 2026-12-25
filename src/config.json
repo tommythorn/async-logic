@@ -13,7 +13,7 @@
 
   "//": "PL_TARGET_DENSITY_PCT - You can increase this if Global Placement fails with error GPL-0302.",
   "//": "Users have reported that values up to 80 worked well for them.",
-  "PL_TARGET_DENSITY_PCT": 60,
+  "PL_TARGET_DENSITY_PCT": 86,
 
   "//": "CLOCK_PERIOD - Increase this in case you are getting setup time violations.",
   "//": "The value is in nanoseconds, so 20ns == 50MHz.",
@@ -29,10 +29,18 @@
 
   "//": "If you need a custom clock configuration, read the following documentation first:",
   "//": "https://tinytapeout.com/faq/#how-can-i-map-an-additional-external-clock-to-one-of-the-gpios",
-  "CLOCK_PORT": "clk",
+  "//": "None, on purpose: clk only reaches the synchronous variant, through a mux it shares with a",
+  "//": "ring.  Told about it, the flow pads that variant's data path with hold buffers.",
+  "CLOCK_PORT": null,
+  "PNR_SDC_FILE": "dir::async.sdc",
+  "SIGNOFF_SDC_FILE": "dir::async.sdc",
 
   "//": "This is **ASYNCHRONOUS LOGIC**",
   "ERROR_ON_SYNTH_CHECKS": false,
+
+  "//": "The resizer must not modify delay lines, C-elements or the rest of the handshake control.",
+  "//": "Everything else it may; sta/check.py judges the result.",
+  "RSZ_DONT_TOUCH_RX": "(^|\\.)k_|^(inv|dly)[123]$|^cgate[01]_inst\\.|\\.cg[a-z]*\\.|\\.d0\\.|(^|\\.)[qr]div\\.|\\.dout\\.|\\.(drive|sd)\\.|\\.(freerun|nack|aack|oreq|oack|yreq|zreq|ny)$",
 
   "//": "Configuration docs: https://librelane.readthedocs.io/en/latest/reference/configuration.html",
 

@@ -2,9 +2,15 @@
 
 # Adventures in Asynchronous Logic
 
-Eventually this might be a few different ways to implement the
-multiplier example from tt08-tommythorn-max-bw, but for now we'll just
-make a little oscillator.
+The self-timed multiplier from
+[tt08-maxbw](https://github.com/tommythorn/tt08-maxbw), with its deadlock fixed
+and its delays checked, in four versions to compare: four-phase bundled data,
+MOUSETRAP, Click and synchronous. Plus a ring oscillator and two C-elements for bringup.
+
+    make -C test flow      # handshake logic, random gate delays, any ack latency
+    make -C sta            # relative timing before layout, for sizing
+    make -C sta layout     # the same after layout, with parasitics: the one that counts
+    make -C sta layout-sim # gate-level simulation with those delays
 
 Original README below:
 
